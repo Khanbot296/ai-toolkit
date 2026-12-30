@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ai-deep: #FAF9FF;
+  --color-ai-soft: #FFFFFF;
+  --color-ai-light-purple: #A78BFA;
+  --color-ai-purple: #8B5CF6;
+  --color-ai-dark-purple: #6D28D9;
+  --color-ai-green: #39D98A;
+  --color-ai-primary-text: #181322;
+  --color-ai-muted-text: #4B4458;
+  --color-ai-meta-text: #5F5870;
+  --color-ai-border: #E5DDF7;
+  --color-ai-lavender: #F5F3FF;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ai-deep);
+    color: var(--color-ai-primary-text);
+  }
+
+  /* GLOBAL FIX: Ensure all user-entered text has strong contrast against backgrounds */
+  input, textarea, select {
+    color: var(--color-ai-primary-text);
+    background-color: var(--color-ai-soft);
+    border-color: var(--color-ai-border);
+  }
+
+  /* Maintain distinct placeholders */
+  input::placeholder, textarea::placeholder {
+    color: var(--color-ai-muted-text);
+    opacity: 1;
+  }
+
+  /* Fix browser autofill visibility issues */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus, 
+  input:-webkit-autofill:active {
+      -webkit-text-fill-color: var(--color-ai-primary-text);
+      -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+      transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+/* Animations */
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-20vh); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+.ai-bg-word {
+  position: absolute;
+  color: var(--color-ai-light-purple);
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatUp 25s linear infinite;
+}
+
+.ai-bg-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-bg-word {
+    animation: none;
+    opacity: 0.08;
+  }
+}
+
+/* Glass UI */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-ai-border);
+  box-shadow: 0 8px 30px rgba(167, 139, 250, 0.08);
+}
+
+/* Buttons */
+.ai-btn-primary {
+  background: linear-gradient(135deg, var(--color-ai-purple), var(--color-ai-light-purple));
+  color: white;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.ai-btn-primary:active {
+  transform: translateY(1px);
+  background: var(--color-ai-purple);
+}
+
+.ai-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+}
+
+.ai-btn-primary:hover::after {
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Success Button */
+.ai-btn-success {
+  background: var(--color-ai-green);
+  color: #ffffff;
+}
+
+.ai-btn-secondary {
+  background: var(--color-ai-soft);
+  color: var(--color-ai-purple);
+  border: 1px solid var(--color-ai-light-purple);
+  transition: all 0.2s;
+}
+
+.ai-btn-secondary:hover {
+  border-color: var(--color-ai-purple);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+.ai-btn-secondary:active {
+  transform: translateY(1px);
+  background: var(--color-ai-lavender);
+}
+
+/* Ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim 600ms linear;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes ripple-anim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

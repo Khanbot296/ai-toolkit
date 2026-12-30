@@ -1,0 +1,6 @@
+{
+  "name": "AI HUB",
+  "description": "Professional All-in-One AI HUB with centralized server-side Gemini architecture, secure model configuration, and local utilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

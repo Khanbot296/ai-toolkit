@@ -1,0 +1,10 @@
+const fs = require('fs');
+let c = fs.readFileSync('src/types/tools.ts', 'utf8');
+c = c.replace(/\/\/ FULLY WORKING /g, "/* FULLY WORKING */ ");
+c = c.replace(/\/\/ PARTIALLY WORKING /g, "/* PARTIALLY WORKING */ ");
+c = c.replace(/\/\/ MOCK \/ DEMO \/ PLACEHOLDER /g, "/* MOCK / DEMO / PLACEHOLDER */ ");
+c = c.replace(/\/\/ BROKEN /g, "/* BROKEN */ ");
+c = c.replace(/\/\/ EXTERNAL API REQUIRED /g, "/* EXTERNAL API REQUIRED */ ");
+c = c.replace(/\/\/ LOCAL \/ BROWSER BASED — NO AI API REQUIRED /g, "/* LOCAL / BROWSER BASED — NO AI API REQUIRED */\n");
+c = c.replace(/\/\/ Legacy aliases for backward compatibility /g, "/* Legacy aliases for backward compatibility */\n");
+fs.writeFileSync('src/types/tools.ts', c);
