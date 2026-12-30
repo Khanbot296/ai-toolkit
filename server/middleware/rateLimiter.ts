@@ -9,16 +9,6 @@ const windowMs = 60 * 1000; // 1 minute window
 const maxRequestsPerWindow = 60; // Max 60 requests per minute per client
 const clients = new Map<string, RateLimitRecord>();
 
-// Periodically clean up expired records
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, record] of clients.entries()) {
-    if (now > record.resetTime) {
-      clients.delete(ip);
-    }
-  }
-}, 60 * 1000);
-
 export function rateLimiter(req: Request, res: Response, next: NextFunction): void {
   // Skip rate limiting for static assets or health checks
   if (req.path === '/api/health' || !req.path.startsWith('/api/')) {
@@ -28,7 +18,7 @@ export function rateLimiter(req: Request, res: Response, next: NextFunction): vo
 
   const clientIp = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || 'unknown-client';
   const now = Date.now();
-  const record = clients.get(clientIp);
+  // Opportunistically remove expired entries; avoid a background timer in Workers.\n  for (const [ip, entry] of clients.entries()) {\n    if (now > entry.resetTime) clients.delete(ip);\n  }\n  const record = clients.get(clientIp);
 
   if (!record || now > record.resetTime) {
     clients.set(clientIp, {
