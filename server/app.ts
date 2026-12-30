@@ -7,10 +7,8 @@ import { errorHandler } from './middleware/errorHandler.ts';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 
-dotenv.config();
+if (process.env.NODE_ENV !== 'production') dotenv.config();
 
-import crypto from 'crypto';
-if (!global.ADMIN_SECRET_FALLBACK) global.ADMIN_SECRET_FALLBACK = crypto.randomUUID();
 const app = express();
 
 // Social Crawler / Facebook Post Card Handler for Article URLs
