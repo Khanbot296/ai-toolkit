@@ -11,7 +11,7 @@ adminRouter.post('/login', (req, res) => {
   const adminPassword = process.env.ADMIN_PASSWORD;
   const secret = process.env.ADMIN_SECRET;
 
-  if (!adminPassword) {
+  if (!adminPassword || !secret) {
     console.error('Server configuration error: ADMIN_PASSWORD is not set.');
     return res.status(500).json({ error: 'Server authentication is not properly configured.' });
   }
