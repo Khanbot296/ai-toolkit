@@ -9,7 +9,7 @@ export const adminRouter = Router();
 adminRouter.post('/login', (req, res) => {
   const { password } = req.body;
   const adminPassword = process.env.ADMIN_PASSWORD;
-  const secret = process.env.ADMIN_SECRET || global.ADMIN_SECRET_FALLBACK;
+  const secret = process.env.ADMIN_SECRET;
 
   if (!adminPassword) {
     console.error('Server configuration error: ADMIN_PASSWORD is not set.');
