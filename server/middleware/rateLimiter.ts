@@ -16,9 +16,12 @@ export function rateLimiter(req: Request, res: Response, next: NextFunction): vo
     return;
   }
 
-  const clientIp = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || 'unknown-client';
+  const clientIp = (req.headers['cf-connecting-ip'] as string) || (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || 'unknown-client';
   const now = Date.now();
-  // Opportunistically remove expired entries; avoid a background timer in Workers.\n  for (const [ip, entry] of clients.entries()) {\n    if (now > entry.resetTime) clients.delete(ip);\n  }\n  const record = clients.get(clientIp);
+  // Opportunistically remove expired entries; avoid a background timer in Workers.
+  for (const [ip, entry] of clients.entries()) {
+    if (now > entry.resetTime) clients.delete(ip);
+  }\n  const record = clients.get(clientIp);
 
   if (!record || now > record.resetTime) {
     clients.set(clientIp, {
