@@ -21,7 +21,8 @@ export function rateLimiter(req: Request, res: Response, next: NextFunction): vo
   // Opportunistically remove expired entries; avoid a background timer in Workers.
   for (const [ip, entry] of clients.entries()) {
     if (now > entry.resetTime) clients.delete(ip);
-  }\n  const record = clients.get(clientIp);
+  }
+  const record = clients.get(clientIp);
 
   if (!record || now > record.resetTime) {
     clients.set(clientIp, {
