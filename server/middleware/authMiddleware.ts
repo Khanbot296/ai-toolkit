@@ -16,7 +16,7 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
   }
 
   try {
-    const secret = process.env.ADMIN_SECRET || global.ADMIN_SECRET_FALLBACK;
+    const secret = process.env.ADMIN_SECRET;
     if (!secret) {
       return res.status(500).json({ error: 'Server authentication is not properly configured.' });
     }
